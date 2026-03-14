@@ -1,0 +1,238 @@
+<p-toast></p-toast>
+<p-confirmDialog header="Confirmación" acceptLabel="Si" rejectLabel="No"
+  icon="pi pi-exclamation-triangle"></p-confirmDialog>      
+  <div class="card">
+    <p-toolbar class="toolbar">
+          <ng-template pTemplate="left">
+            <button pButton pRipple icon="pi pi-file-import" class="p-button-rounded p-button-success mr-2"
+            (click)="showSaveDialog(false)" pTooltip="Nuevo"></button>
+          <button pButton pRipple icon="pi pi-pencil" class="p-button-rounded p-button-warning mr-2"
+            [disabled]="!selectedLicenses" (click)="showSaveDialog(true)" pTooltip="Editar"></button>
+          <button pButton pRipple icon="pi pi-trash" class="p-button-rounded p-button-danger mr-2"
+            [disabled]="!selectedLicenses" (click)="deleteDocumento()" pTooltip="Eliminar"></button>
+          </ng-template>
+          <ng-template pTemplate="right">
+            <div class="flex align-items-left justify-content-between">
+              <div class="mr-2">
+                <span class="p-input-icon-left">
+                  <!-- <i class="pi pi-search"></i> -->
+                  <input pInputText type="text" (input)="dt.filterGlobal($event.target.value, 'contains')"
+                    placeholder="Buscar..." />
+                </span>
+              </div>
+            </div>
+      
+            <div class="flex">
+              <button type="button" pButton pRipple icon="pi pi-file-excel" (click)="exportExcel()"
+                class="p-button-success mr-2" pTooltip="XLS" tooltipPosition="bottom"></button>
+            </div>   
+          </ng-template>
+    </p-toolbar>
+    
+    <p-table #dt [value]="licenses" [columns]="cols" [responsive]="true" selectionMode="single" [scrollable]="true"
+         scrollHeight="340px" styleClass="p-datatable-sm" [(selection)]="selectedLicenses" (onRowSelect)="onRowSelect($event)"
+         [autoLayout]="true" [paginator]="true" [rows]="10"> 
+          <ng-template pTemplate="header" let-columns>
+            <tr>
+              <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+              <span [ngClass]="{'col-header': col.field}">{{ col.header }}</span>
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-license let-columns="columns">
+            <tr [pSelectableRow]="license">
+             
+              <td *ngFor="let col of columns">
+                <ng-container *ngIf="col.field !== 'actions'">
+                  {{ license[col.field] }}
+                </ng-container>
+                <ng-container *ngIf="col.field === 'actions'">
+                  <button pButton type="button" icon="pi pi-eye" class="p-button-text p-button-sm" pTooltip="Vista"
+                          (click)="openViewModal(license)">
+                  </button>
+                </ng-container>
+              </td>
+            </tr>
+          </ng-template>
+    </p-table>                
+  </div> 
+
+  <p-dialog id="exampleModal" [(visible)]="displaySaveDialog" [responsive]="true" header="Formulario de Licencia"
+  [modal]="true">
+    <ng-template pTemplate="content">
+      <ng-container *ngIf="license"> 
+        <div class="form-container">        
+            <div class="field">
+              <label for="firstName">Nombres</label>
+              <input type="text" pInputText id="firstName" [(ngModel)]="license.customer.firstName" required autofocus />
+              <small class="p-error" *ngIf="submitted && !license.customer.firstName">Nombres is required.</small>
+            </div>
+            <div class="field">
+              <label for="lastName">Apellidos</label>
+              <input type="text" pInputText id="lastName" [(ngModel)]="license.customer.lastName" required />
+              <small class="p-error" *ngIf="submitted && !license.customer.lastName">Apellidos es obligatorio.</small>
+            </div>
+            
+            <div class="field">
+              <label for="documentType">Tipo de documento</label>
+              <p-dropdown [(ngModel)]="license.customer.documentType" [options]="documentType" optionLabel="label" 
+                          optionValue="value" placeholder="Seleccione documento" [showClear]="true" />
+              <small class="p-error" *ngIf="submitted && !license.customer.documentType">Campo obligatorio.</small>
+            </div>
+            <div class="field">
+              <label for="documentNumber">Número de Documento</label>
+              <input type="number" pInputText id="documentNumber" [(ngModel)]="license.customer.documentNumber" required />
+              <small class="p-error" *ngIf="submitted && !license.customer.documentNumber">Número de Documento es obligatorio.</small>
+            </div>
+            
+            <div class="field">
+              <label for="licenseNumber">Número de Licencia</label>
+              <input type="text" pInputText id="licenseNumber" [(ngModel)]="license.licenseNumber" required />
+              <small class="p-error" *ngIf="submitted && !license.licenseNumber">Campo obligatorio.</small>
+            </div>
+            <!-- <div class="field">
+              <label for="revalidationDate">Fecha de Revalidación</label>
+              <p-calendar [(ngModel)]="license.revalidationDate" dateFormat="yy-mm-dd" showIcon="true"></p-calendar>
+            </div>
+            <div class="field">
+              <label for="expeditionDate">Fecha de Expedición</label>
+              <p-calendar [(ngModel)]="license.expeditionDate" dateFormat="yy-mm-dd" showIcon="true"></p-calendar>
+            </div> -->
+            <div class="field">
+              <label for="expeditionDate">Fecha de Expedición</label>
+              <p-calendar [(ngModel)]="license.expeditionDate" dateFormat="yy-mm-dd" showIcon="true" (onSelect)="validateDates()"></p-calendar>
+            </div>
+            <div class="field">
+              <label for="revalidationDate">Fecha de Revalidación</label>
+              <p-calendar [(ngModel)]="license.revalidationDate" dateFormat="yy-mm-dd" showIcon="true" (onSelect)="validateDates()"></p-calendar>
+            </div>
+            <div class="field">
+              <label for="categoryId">Categoría</label>
+              <p-dropdown 
+                [(ngModel)]="license.categoryId" 
+                [options]="categoryId" 
+                optionLabel="label" 
+                optionValue="value" 
+                placeholder="Seleccione categoría" 
+                [showClear]="true">
+              </p-dropdown>
+              <small class="p-error" *ngIf="submitted && !license.categoryId">Campo obligatorio.</small>
+            </div>
+            <div class="field">
+              <label for="expedientNumber">Número de Expediente</label>
+              <input type="text" pInputText id="expedientNumber" [(ngModel)]="license.expedientNumber" required />
+              <small class="p-error" *ngIf="submitted && !license.expedientNumber">Campo obligatorio.</small>
+            </div>
+            <div class="field">
+              <label for="restrictions">Restricciones</label>
+              <input type="text" pInputText id="restrictions" [(ngModel)]="license.restrictions" />
+              <small class="p-error" *ngIf="submitted && !license.restrictions">Campo obligatorio.</small>
+            </div>
+
+        </div>
+      </ng-container>
+    </ng-template>
+  
+    <ng-template pTemplate="footer">
+      <div class="button-container">
+        <div class="cancel-button">
+          <button pButton pRipple label="Cancel" icon="pi pi-times" class="p-button-text" (click)="hideDialog()"></button>
+        </div>
+        <div class="save-button">
+          <button pButton pRipple label="Save" icon="pi pi-check" class="p-button-text" (click)="save()" [disabled]="!isFormValid()"></button>
+        </div>
+      </div>
+    </ng-template>
+  </p-dialog>
+  
+  
+
+  <p-dialog [(visible)]="displayViewDialog" header="Detalles de Licencia" [modal]="true" class="custom-license-dialog">
+    <ng-template pTemplate="content">
+      <div class="container">
+        <div class="content">
+          
+          <div class="left">
+            <div class="logo-wrapper">
+              <img src="./assets/images/logo_oficial1.jpg" alt="Logotipo Oficial" class="logo-icon" />
+            </div>
+          </div>
+  
+          <div class="right">
+            <h2>SISTEMA DE CONSULTA DE LICENCIA</h2>
+
+            <div class="info" *ngIf="customer?.license">
+              <div class="info-grid1">
+                <div class="info-item">
+                  <p class="label">Apellido</p>
+                  <p class="data">{{ customer.lastName }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Nombre</p>
+                  <p class="data">{{ customer.firstName }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Tipo de documento</p>
+                  <p class="data">{{ customer.documentType }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Número de documento</p>
+                  <p class="data">{{ customer.documentNumber }}</p>
+                </div>
+              </div>
+    
+        
+              <div class="info-grid1">
+                <div class="info-item">
+                  <p class="label">Clase - Categoría</p>
+                  <p class="data">{{ customer.license.category.clase }} - {{ customer.license.category.categoria }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Número de licencia</p>
+                  <p class="data">{{ customer.license.licenseNumber }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Número de expediente</p>
+                  <p class="data">{{ customer.license.expedientNumber || 'N/A' }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Fecha de Expedición</p>
+                  <p class="data">{{ formatDate(customer.license.expeditionDate) }}</p>
+                </div>
+                <div class="info-item">
+                    <p class="label">Fecha de Revalidación</p>
+                    <p class="data">{{ formatDate(customer.license.revalidationDate) }}</p>
+                </div>
+                <div class="info-item">
+                  <p class="label">Restricciones</p>
+                  <p class="data">{{ customer.license.restrictions || 'N/A' }}</p>
+                </div>
+              </div>
+              
+              <p class="highlight">Sus datos se encuentran registrados en el sistema de la municipalidad y están en proceso de migración al MTC.</p>
+              <div class="smiley">
+                <fa-icon [icon]="faSmile"></fa-icon>
+              </div>
+            </div>
+    
+
+            <div *ngIf="notFound" class="error-message">
+              <p>Lo sentimos, su documento no se encuentra registrado.</p>
+              <div>
+                <img src="https://munideparcona.com/wp-content/uploads/2024/11/not-found.webp"
+                     alt="Documento no encontrado" width="105" height="50" />
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  
+    <ng-template pTemplate="footer">
+      <!-- <button pButton label="Cerrar" icon="pi pi-times" class="p-button-text" (click)="displayViewDialog = false"></button> -->
+    </ng-template>
+  </p-dialog>
+
+
+

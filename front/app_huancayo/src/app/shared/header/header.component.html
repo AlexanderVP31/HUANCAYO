@@ -1,0 +1,59 @@
+<!-- ============================================================== -->
+<!-- Topbar header - style you can find in pages.scss -->
+<!-- ============================================================== -->
+<header class="topbar">
+    <nav class="navbar top-navbar navbar-expand-md navbar-light">
+      
+        <div class="navbar-header">
+            <a class="navbar-brand" href="index.html">
+                <b class="logo-wrapper">
+                    <img src="./assets/images/logo_oficial.jpg"  class="dark-logo logo-icon" />
+                    <img src="./assets/images/logo_oficial.jpg"  class="light-logo logo-icon"  />
+                </b>
+                
+                
+            </a>
+        </div>
+     
+        <div class="navbar-collapse">
+           
+            <ul class="navbar-nav mr-auto">
+                
+                <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark"
+                        href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark"
+                        href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                <li class="nav-item hidden-sm-down"></li>
+            </ul>
+           
+            <ul class="navbar-nav my-lg-0">
+               
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle waves-effect waves-dark" href="" data-toggle="dropdown"
+                        aria-haspopup="true" aria-expanded="false">
+                        <i class="ti-user"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right animated fadeIn fast">
+                        <ul class="dropdown-user">
+                          
+                           
+                          <ul class="dropdown-user">
+                           
+                            <li class="divider"></li>
+                            
+                            <li>
+                                <a (click)="logout()" class="nav-item">
+                                  <i class="fa fa-power-off"></i> Cerrar sesión
+                                </a>
+                              </li>
+                          </ul> 
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+  </header>
+<!-- ============================================================== -->
+<!-- End Topbar header -->
+<!-- ============================================================== -->

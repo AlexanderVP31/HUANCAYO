@@ -1,0 +1,213 @@
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background:  no-repeat center center fixed;
+  background-size: cover;
+  overflow: hidden;
+
+}
+
+.container {
+  min-height: 100vh;
+  padding-top: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+
+app-header-user {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: 60px;
+}
+
+.content {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  max-width: 700px;
+  width: 100%;
+  padding: 2px;
+  flex-wrap: wrap;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 20px;
+}
+
+.right {
+  flex: 2;
+  padding: 10px;
+}
+
+h2 {
+  color: #f80808;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.form-group {
+  display: flex;
+  margin-bottom: 4px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.form-group select,
+.form-group input {
+  flex: 1;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-width: 100px;
+  font-size: 12px;
+}
+
+.form-groupbutton button {
+  padding: 8px 16px;
+  background-color: #f80808;
+  color: white;
+  border: none; /* Elimina el borde */
+  /* outline: none; Elimina el outline (borde que aparece al hacer clic) */
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0 auto;
+  display: block;
+  font-size: 12px;
+}
+
+.info {
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+
+p.label, p.data {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+p.label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+p.data {
+  font-size: 13px;
+  font-weight: bold;
+  color: #4d4949;
+  margin-bottom: 15px;
+}
+
+.separator {
+  border: 1px solid #006400;
+  margin: 8px 0;
+}
+
+.highlight {
+  color: rgb(236, 86, 86);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.smiley {
+  text-align: center;
+  font-size: 24px;
+  color: #329632;
+}
+
+
+.info-grid1,
+.info-grid2 {
+  display: grid;
+  gap: 5px;
+}
+
+.info-grid1 {
+  grid-template-columns: 0.7fr 0.7fr;
+  gap: 2px;
+  background-color: #f6f9fa;
+}
+
+.info-grid2 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+
+.error-message {
+  background-color: #ffdddd;
+  color: #e5121c;
+  border: 1px solid #d8000c;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.error-message img {
+  margin-top: 5px;
+  width: 80px;
+  height: auto;
+}
+
+
+@media (max-width: 1366px) {
+  html, body {
+    transform: scale(0.8);
+    overflow: hidden;
+  }
+
+  .content {
+    padding: 5px;
+    max-width: 85%;
+  }
+
+  h2 {
+    font-size: 14px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .content {
+    padding: 5px;
+    max-width: 100%;
+  }
+
+  .logo-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  h2 {
+    font-size: 14px;
+  }
+
+  .form-group select,
+  .form-group input,
+  .form-groupbutton button {
+    width: 100%;
+    padding: 6px;
+  }
+}

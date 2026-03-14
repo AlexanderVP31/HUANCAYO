@@ -1,0 +1,95 @@
+<app-header></app-header>
+<body style="background: url('assets/images/fondo.jpg') no-repeat center center fixed; background-size: cover; margin: 0; padding: 0;">
+  <div class="container">
+    <div class="content">
+
+
+      <div class="left">
+        <div class="logo-wrapper">
+          <img src="./assets/images/logo_oficial1.jpg" alt="Logotipo Oficial" class="logo-icon" />
+        </div>
+      </div>
+
+      <div class="right">
+        <h2>SISTEMA DE CONSULTA DE LICENCIA</h2>
+
+        <div class="form-group">
+          <select [(ngModel)]="documentType">
+            <option value="DNI">DNI</option>
+            <option value="CARNET DE EXTRANJERÍA">CARNET DE EXTRANJERÍA</option>
+            <option value="CPP">CPP</option>
+          </select>
+          <input type="text" placeholder="Ingrese documento" [(ngModel)]="documentNumber" />
+        </div>
+
+        <div class="form-groupbutton">
+          <button (click)="search()">Buscar</button>
+        </div>
+
+
+        <div class="info" *ngIf="customer?.license">
+          <div class="info-grid1">
+            <div class="info-item">
+              <p class="label">Apellido</p>
+              <p class="data">{{ customer.lastName }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Nombre</p>
+              <p class="data">{{ customer.firstName }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Tipo de documento</p>
+              <p class="data">{{ customer.documentType }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Número de documento</p>
+              <p class="data">{{ customer.documentNumber }}</p>
+            </div>
+          </div>
+
+
+          <div class="info-grid1">
+            <div class="info-item">
+              <p class="label">Clase - Categoría</p>
+              <p class="data">{{ customer.license.category.clase }} - {{ customer.license.category.categoria }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Número de licencia</p>
+              <p class="data">{{ customer.license.licenseNumber }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Número de expediente</p>
+              <p class="data">{{ customer.license.expedientNumber || 'N/A' }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Fecha de Expedición</p>
+              <p class="data">{{ formatDate(customer.license.expeditionDate) }}</p>
+            </div>
+            <div class="info-item">
+                <p class="label">Fecha de Revalidación</p>
+                <p class="data">{{ formatDate(customer.license.revalidationDate) }}</p>
+            </div>
+            <div class="info-item">
+              <p class="label">Restricciones</p>
+              <p class="data">{{ customer.license.restrictions || 'N/A' }}</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-link" (click)="resetSearch()">Realizar otra búsqueda</button>
+          <p class="highlight">Sus datos se encuentran registrados en el sistema de la municipalidad y están en proceso de migración al MTC.</p>
+          <div class="smiley">
+            <fa-icon [icon]="faSmile"></fa-icon>
+          </div>
+        </div>
+
+        <div *ngIf="notFound" class="error-message">
+          <p>Lo sentimos, su documento no se encuentra registrado.</p>
+          <div>
+            <img src="https://munideparcona.com/wp-content/uploads/2024/11/not-found.webp"
+                 alt="Documento no encontrado" width="105" height="50" />
+          </div>
+          <button type="button" class="btn btn-link" (click)="resetSearch()">Realizar otra búsqueda</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
